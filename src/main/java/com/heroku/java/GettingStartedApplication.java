@@ -3,13 +3,9 @@ package com.heroku.java;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 
-import java.sql.Statement;
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.util.ArrayList;
@@ -17,7 +13,7 @@ import java.util.Map;
 import java.util.Random;
 
 @SpringBootApplication
-@RestController
+@Controller
 public class GettingStartedApplication {
     private final DataSource dataSource;
 
@@ -53,49 +49,6 @@ public class GettingStartedApplication {
         }
     }
 
-    @GetMapping("/dbinput")
-    public String dbInputForm() {
-        return """
-            <html>
-            <head>
-                <title>DB Input</title>
-            </head>
-            <body>
-                <h1>Add a String to the Database</h1>
-                <form method="POST" action="/dbinput">
-                    <input type="text" name="userInput" maxlength="50" required />
-                    <button type="submit">Submit</button>
-                </form>
-            </body>
-            </html>
-        """;
-    }
-
-    @PostMapping("/dbinput")
-    public String handleDbInput(@RequestParam String userInput) {
-
-        try (Connection connection = dataSource.getConnection()) {
-            Statement statement = connection.createStatement();
-
-            statement.executeUpdate(
-                "INSERT INTO table_timestamp_and_random_string VALUES (now(), '" 
-                + userInput + "')"
-            );
-
-        } catch (Exception e) {
-            return "<html><body>Error: " + e.getMessage() + "</body></html>";
-        }
-
-        return """
-            <html>
-            <body>
-                <p>Saved!</p>
-                <a href="/database">View Database</a><br>
-                <a href="/dbinput">Add Another</a>
-            </body>
-            </html>
-        """;
-    }
     private String getRandomString() {
         String chars = "abcdefghijklmnopqrstuvwxyz";
         Random random = new Random();

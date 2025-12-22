@@ -10,7 +10,7 @@ import javax.sql.DataSource;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Map;
-import java.util.UUID;
+import java.util.Random;
 
 @SpringBootApplication
 @Controller
@@ -50,7 +50,13 @@ public class GettingStartedApplication {
     }
 
     private String getRandomString() {
-        return UUID.randomUUID().toString();
+        String chars = "abcdefghijklmnopqrstuvwxyz";
+        Random random = new Random();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 10; i++) {
+            sb.append(chars.charAt(random.nextInt(chars.length())));
+        }
+        return sb.toString();
     }
 
     public static void main(String[] args) {
